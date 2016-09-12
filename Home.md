@@ -2,6 +2,10 @@ Welcome to the qmsk e2 wiki!
 
 This wiki contains general documentation related to the development and use of the qmsk e2 applications.
 
+Thanks to the contributors for this guide:
+
+* [@dougthebug](https://github.com/dougthebug)
+
 # Install Guide for Raspberry Pi
 
 These instructions are assuming you are using a Raspberry Pi.  As far as I know these instructions apply to all hardware revisions.
