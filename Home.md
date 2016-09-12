@@ -171,4 +171,4 @@ Now change directory into static and install bower there like this:
 
     cd static && bower install
 
-Now go back to the original README and continue from there, knowing you have everything installed!
+Now go back to the original [README](https://github.com/qmsk/e2#qmsk-e2) and continue from there, knowing you have everything installed!
