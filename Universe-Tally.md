@@ -39,6 +39,8 @@ The root context of the template is the [tally `State`](https://gowalker.org/git
 
 The [`TallyState`](https://gowalker.org/github.com/qmsk/e2/tally#TallyState) struct includes the [`Status`](https://gowalker.org/github.com/qmsk/e2/tally#Status) struct with the `Program`, `Preview` and `Active` fields.
 
+See the example context below.
+
 ## Example
 
 The default template:
