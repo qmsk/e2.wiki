@@ -11,13 +11,27 @@ Building from source on the Raspberry PI
 Tally implementation for following the state of inputs on program, preview and active destinations.
 
 ## Outputs
-Supports the following output drivers:
+Supports various output drivers.
 
-* [[HTTP REST JSON API |Tally#web-api]]
-* [[Web UI |Tally#web-ui]]
-* [[GPIO |Tally#gpio]]
-* [[SPI RGB LED |Tally#spi-led]]
-* [[Universe UDP |Universe Tally]]
+### [[HTTP REST JSON API |Tally#web-api]]
+
+HTTP+JSON API with REST and WebSocket endpoints
+
+### [[Web UI |Tally#web-ui]]
+
+Interactive web UI, including a full-screen tally view.
+
+### [[GPIO |Tally#gpio]]
+
+RaspberryPI GPIO pin output, including status pins.
+
+### [[SPI RGB LED |Tally#spi-led]]
+
+RaspberryPI SPI output for RGB leds, including a status channel.
+
+### [[Universe UDP |Universe Tally]]
+
+Configurable tally UDP output for use with [Universe](http://www.universe-control.com/index-en.html).
 
 # [[Server]]
 
