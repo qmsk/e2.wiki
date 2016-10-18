@@ -6,8 +6,8 @@ This wiki contains additional documentation beyond the basic information include
 
 ## Development
 
-* [[Development Guide]]
+* [[Development Guide]] Building from source on the Raspberry PI
 
 ## Features
 
-* [[Universe Tally]]
+* [[Universe Tally]] Generic UDP tally output
