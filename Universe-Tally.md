@@ -59,99 +59,65 @@ Generates the following output (hexdump format):
 For the following example `tally.State` context (from `tally --debug-output`):
 
 ```
-(tally.State) {
- Sources: (map[string]tally.SourceState) (len=1) {
-  (string) (len=13) "192.168.56.10": (tally.SourceState) {
-2016/10/18 22:42:38 universe:UDPTally 192.168.56.255:3050: send <in01-low>
-   Discovery: (discovery.Packet) {
-    IP: (net.IP) (len=4 cap=4) 192.168.56.10,
-    Hostname2016/10/18 22:42:38 universe:UDPTally 192.168.56.255:3050: send <in02-high>
-: (string) (len=2) "E2",
-    XMLPort: (int) 9876,
-    Name: (string) (len=7) "System1",
-    UnitID: (int) 0,
-    VPCount: (int) 1,
-    MasterMac: (string) (len=22) "08::00::27::cb::66::47",
-    Version: (string) (len=9) "3.2.25155",
-    IPAddress: (string) (len=13) "192.168.2.253",
-    MacAddress: (string) (len=22) "08::00::27::cb::66::47",
-    Type: (string) (len=6) "E2-32L"
-   },
-   FirstSeen: (time.Time) 2016-10-18 22:42:38.221061302 +0300 EEST,
-   LastSeen: (time.Time) 2016-10-18 22:42:38.284437852 +0300 EEST,
-   Connected: (bool) true,
-   Error: (error) <nil>
-  }
- },
- Inputs: (map[tally.Input]tally.InputState) (len=2) {
-  (tally.Input) {
-   Source: (string) (len=13) "192.168.56.10",
-   Name: (string) (len=6) "Input1"
-  }: (tally.InputState) {
-   ID: (tally.ID) 1,
-   Status: (string) (len=3) "bad"
-  },
-  (tally.Input) {
-   Source: (string) (len=13) "192.168.56.10",
-   Name: (string) (len=6) "Input2"
-  }: (tally.InputState) {
-   ID: (tally.ID) 2,
-   Status: (string) (len=3) "bad"
-  }
- },
- Outputs: (map[tally.Output]bool) (len=1) {
-  (tally.Output) {
-   Source: (string) (len=13) "192.168.56.10",
-   Name: (string) (len=11) "ScreenDest1"
-  }: (bool) true
- },
- links: ([]tally.Link) (len=1 cap=1) {
-  (tally.Link) {
-   Tally: (tally.ID) 2,
-   Input: (tally.Input) {
-    Source: (string) (len=13) "192.168.56.10",
-    Name: (string) (len=6) "Input2"
-   },
-   Output: (tally.Output) {
-    Source: (string) (len=13) "192.168.56.10",
-    Name: (string) (len=11) "ScreenDest1"
-   },
-   Status: (tally.Status) program+preview
-  }
- },
- Tally: (map[tally.ID]tally.TallyState) (len=2) {
-  (tally.ID) 1: (tally.TallyState) {
-   Inputs: (map[tally.Input]bool) (len=1) {
-    (tally.Input) {
-     Source: (string) (len=13) "192.168.56.10",
-     Name: (string) (len=6) "Input1"
-    }: (bool) true
-   },
-   Outputs: (map[tally.Output]tally.Status) <nil>,
-   Errors: ([]error) (len=1 cap=1) {
-    (*errors.errorString)(0xc8201ce310)(Source 192.168.56.10 Input Input1 video status: bad)
-   },
-   Status: (tally.Status) 
-  },
-  (tally.ID) 2: (tally.TallyState) {
-   Inputs: (map[tally.Input]bool) (len=1) {
-    (tally.Input) {
-     Source: (string) (len=13) "192.168.56.10",
-     Name: (string) (len=6) "Input2"
-    }: (bool) true
-   },
-   Outputs: (map[tally.Output]tally.Status) (len=1) {
-    (tally.Output) {
-     Source: (string) (len=13) "192.168.56.10",
-     Name: (string) (len=11) "ScreenDest1"
-    }: (tally.Status) program+preview
-   },
-   Errors: ([]error) (len=1 cap=1) {
-    (*errors.errorString)(0xc8201ce390)(Source 192.168.56.10 Input Input2 video status: bad)
-   },
-   Status: (tally.Status) program+preview
-  }
- },
- Errors: ([]error) <nil>
+tally.State{
+    Sources: {
+        "192.168.56.10": {
+            Discovery: discovery.Packet{
+                IP:         {0xc0, 0xa8, 0x38, 0xa},
+                Hostname:   "E2",
+                XMLPort:    9876,
+                Name:       "System1",
+                UnitID:     0,
+                VPCount:    1,
+                MasterMac:  "08::00::27::cb::66::47",
+                Version:    "3.2.25155",
+                IPAddress:  "192.168.2.253",
+                MacAddress: "08::00::27::cb::66::47",
+                Type:       "E2-32L",
+            },
+            FirstSeen: time.Time{
+                ...
+            },
+            LastSeen: time.Time{
+                ...
+            },
+            Connected: true,
+            Error:     nil,
+        },
+    },
+    Inputs: {
+        {Source:"192.168.56.10", Name:"Input1"}: {ID:1, Status:"bad"},
+        {Source:"192.168.56.10", Name:"Input2"}: {ID:2, Status:"bad"},
+    },
+    Outputs: {{Source:"192.168.56.10", Name:"ScreenDest1"}:true},
+    links:   {
+        {
+            Tally:  2,
+            Input:  tally.Input{Source:"192.168.56.10", Name:"Input2"},
+            Output: tally.Output{Source:"192.168.56.10", Name:"ScreenDest1"},
+            Status: tally.Status{Program:true, Preview:true, Active:true},
+        },
+    },
+    Tally: {
+        1:  {
+            Inputs:  {{Source:"192.168.56.10", Name:"Input1"}:true},
+            Outputs: {},
+            Errors:  {
+                &errors.errorString{s:"Source 192.168.56.10 Input Input1 video status: bad"},
+            },
+            Status: tally.Status{},
+        },
+        2:  {
+            Inputs:  {{Source:"192.168.56.10", Name:"Input2"}:true},
+            Outputs: {
+                {Source:"192.168.56.10", Name:"ScreenDest1"}: {Program:true, Preview:true, Active:true},
+            },
+            Errors: {
+                &errors.errorString{s:"Source 192.168.56.10 Input Input2 video status: bad"},
+            },
+            Status: tally.Status{Program:true, Preview:true, Active:true},
+        },
+    },
+    Errors: nil,
 }
 ```
