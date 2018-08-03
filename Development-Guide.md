@@ -25,9 +25,9 @@ Boot your Pi and connect to it over the network.  There are a number of tools to
 The first time you connect to the Pi you will be asked to add the ssh 'fingerprint' to a list kept on your computer.  
 Type 'yes' and then enter the password you set with PiBakery or the default, which is 'raspberry'
 
-The first step, which is not described in the qmsk/e2 readme file is to install Go.  You can use any version greater than 1.3, which is unfortunately what is included with the stock Raspberry Pi system.  To install Go (or golang, as it's referred to) visit https://golang.org/doc/install and read up.  The short story is to download the precomplied binary for the ARM architecture that the Pi uses and make some directories and save some setting to your .profile file.  This is the hardest part.  Currently, version 1.7 is the latest, so grab the file at https://storage.googleapis.com/golang/go1.7.1.linux-armv6l.tar.gz by typing the following into your command line after logging in to the Pi:
+The first step, which is not described in the qmsk/e2 readme file is to install Go.  You can use any version greater than 1.3, which is unfortunately what is included with the stock Raspberry Pi system.  To install Go (or golang, as it's referred to) visit https://golang.org/doc/install and read up.  The short story is to download the precomplied binary for the ARM architecture that the Pi uses and make some directories and save some setting to your .profile file.  This is the hardest part.  Currently, version 1.10 is the latest, so grab the file at https://storage.googleapis.com/golang/go1.10.3.linux-armv6l.tar.gz by typing the following into your command line after logging in to the Pi:
 
-    pi@raspberrypi:~ $ wget https://storage.googleapis.com/golang/go1.7.1.linux-armv6l.tar.gz
+    pi@raspberrypi:~ $ wget https://storage.googleapis.com/golang/go1.10.3.linux-armv6l.tar.gz
 
 which looks like this:
 
@@ -45,7 +45,7 @@ Saving to: ‘go1.7.1.linux-armv6l.tar.gz’
 
 When this is done you will have to install this file to a system directory with the following command:
 
-    pi@raspberrypi:~ $ sudo tar -C /usr/local -xzf go1.7.1.linux-armv6l.tar.gz
+    pi@raspberrypi:~ $ sudo tar -C /usr/local -xzf go1.10.3.linux-armv6l.tar.gz
 
 Which extracts the files to where they belong.  Now you have to tell the system that this stuff is there by editing some files.  From the golang installation instructions: 
 
