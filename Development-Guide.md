@@ -12,8 +12,7 @@ The following software is required to be installed and configured on a Raspberry
 
 1. git - the version control software that qmsk/e2 is maintained with
 2. go - the go programming language, or golang, is the platform qmsk/e2 is written in
-3. bower - does all the web front end stuff
-4. npm - node package manager provides bower
+4. npm - node package manager for the web UI 
 5. ssh - the secure shell provides remote access to configure your system from another device without having to attach a keyboard or mouse to your Pi
 6. PiBakery - A simple tool for creating customized boot disks for your raspberry pi.  At some point most of these instructions could be included in a 'recipe' for PiBakery
 
@@ -152,21 +151,8 @@ You should probably update your available packages with
 
 before running the above command.
 
-After your coffee has cooled, install bower by typing
+Now change directory into static and install the `node_modules` there like this:
 
-    sudo npm install -g bower
-
-which will look like:
-
-```
-pi@raspberrypi:~/work/src/e2 $ sudo npm install -g bower
-/usr/local/bin/bower -> /usr/local/lib/node_modules/bower/bin/bower
-bower@1.7.9 /usr/local/lib/node_modules/bower
-pi@raspberrypi:~/work/src/e2 $ 
-```
-
-Now change directory into static and install bower there like this:
-
-    cd static && bower install
+    cd static && npm install
 
 Now go back to the original [README](https://github.com/qmsk/e2#qmsk-e2) and continue from there, knowing you have everything installed!
