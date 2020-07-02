@@ -28,7 +28,9 @@ Run the tally software using a network interface connected to the same network a
 ## Configuration
 
 Use `--tally-ignore-dest=REGEXP` to ignore matching destinations for tally state.
-For example, if you have a local monitor connected to an Aux output named "Monitor", and you do not want to indicate tally inputs as being active on program if they are viewed on the Aux monitor, use `--tally-ignore-dest=Monitor`.
+For example, if you have local monitors connected to an Aux output named "Monitor 1", "Monitor 2" and you do not want to indicate tally inputs as being active on program if they are viewed on the Aux monitor, use `--tally-ignore-dest=Monitor` to ignore all destinations containing "Monitor" in their name.
+
+The `--tally-ignore-dest` option uses the [golang regexp](https://golang.org/pkg/regexp/) implementation with the [RE2](https://github.com/google/re2/wiki/Syntax) syntax. Basic regular expressions like `--tally-ignore-dest=^(.* Monitor|Test .+)$` can be used to ignore e.g. destinations ending with "Monitor" or starting with "Test". Be sure to use `''` quotes around the option when passing it from the shell.
 
 Multiple separate tally systems can be run, using the `--tally-contact-name=` to select the `tally=ID` name used to configure the Input's tally ID.
 For example, using `--tally-contact-name=tally-test` would follow the input with a Contact field containing `tally-test=2` as the #2 tally output.
